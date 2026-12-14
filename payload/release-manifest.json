@@ -962,7 +962,7 @@
   "files": [
     {
       "path": "public/app.js",
-      "sha256": "19c8908ec8d8b6e4a5199713426496e58696149785f539a1160eff826556c385"
+      "sha256": "6362170186a40520857bcd9ae668c08194de79706de9fb4f7ceb2e2823a52194"
     },
     {
       "path": "public/history.mjs",
@@ -970,7 +970,7 @@
     },
     {
       "path": "public/index.html",
-      "sha256": "293618525bdbb3037d16ad19a8d2c29af709dc56780d5dbb439689f69c5200fa"
+      "sha256": "6100043c7b08289dcbda2db82f06365f16044491b75a8446b101d493a471ac6d"
     },
     {
       "path": "public/model-catalog.mjs",
@@ -1038,7 +1038,7 @@
     },
     {
       "path": "server.mjs",
-      "sha256": "056f650f8f650e65aa21104f899a15f82e9edf5b7164c66b477c6b77d1152b27"
+      "sha256": "94163ef80f1c89d84fc2640ae70c12dca3d75d27e60dfe2292670078e1e0f525"
     },
     {
       "path": "download-proxy.mjs",
@@ -1058,7 +1058,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "14c9dc6c89455412b64a502ca2aa8c79cde305b49184fcd590698aadf1b8a480"
+      "sha256": "78d38c7496f27a38172dcf2c94853c8a448f1bc100cb55a06846406ec856ad00"
     },
     {
       "path": "package-release.ps1",
