@@ -1,5 +1,5 @@
 {
-  "version": "1.6.4",
+  "version": "1.6.5",
   "format": "jingxu-update-v1",
   "requires": [
     {
@@ -962,7 +962,7 @@
   "files": [
     {
       "path": "public/app.js",
-      "sha256": "0e4de289124a1e7d162bedce1086c845c0b8208545b2b3523811ca43feac3917"
+      "sha256": "19c8908ec8d8b6e4a5199713426496e58696149785f539a1160eff826556c385"
     },
     {
       "path": "public/history.mjs",
@@ -970,7 +970,7 @@
     },
     {
       "path": "public/index.html",
-      "sha256": "a465e0f4ac843fe7ec98702c72cc3b3763cf77c819baec9b7a4e5502e9df088d"
+      "sha256": "293618525bdbb3037d16ad19a8d2c29af709dc56780d5dbb439689f69c5200fa"
     },
     {
       "path": "public/model-catalog.mjs",
@@ -1038,7 +1038,7 @@
     },
     {
       "path": "server.mjs",
-      "sha256": "a53e20a0afddd0ae2c0edd8f1833ed75a13d83740ae87d0c309e6d4d192e5339"
+      "sha256": "056f650f8f650e65aa21104f899a15f82e9edf5b7164c66b477c6b77d1152b27"
     },
     {
       "path": "download-proxy.mjs",
@@ -1058,7 +1058,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "43754ce116f82654561243348db3df81c8771b047617cc348d131bfc21a02117"
+      "sha256": "14c9dc6c89455412b64a502ca2aa8c79cde305b49184fcd590698aadf1b8a480"
     },
     {
       "path": "package-release.ps1",

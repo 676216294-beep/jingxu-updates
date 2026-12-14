@@ -1,6 +1,6 @@
 {
   "name": "huimiao-local-studio",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,3 +11,4 @@
     "node": ">=24.5.0"
   }
 }
+

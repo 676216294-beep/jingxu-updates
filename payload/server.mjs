@@ -216,6 +216,13 @@ export const server=http.createServer(async(req,res)=>{try{
   if(req.method==='POST'&&action==='read-durations'){
    let count=0;for(const t of p.tasks)if(editable(t)){Object.assign(t,inferDuration(t.prompt,t.duration||p.defaults.duration));count++;}await save();return json(res,{count});
   }
+  if(req.method==='POST'&&action==='clear-tasks'){
+   if(!p.tasks.length)return json(res,{cleared:0});
+   if(batchDownloadJobs[p.id]?.status==='running')throw Error('此合集正在批量下载，请下载完成后再清除');
+   if(p.tasks.some(t=>active.has(t.id)||['pending','uploading','submitting','uncertain','queued','in_progress'].includes(t.status)))throw Error('此合集有分镜正在生成或等待恢复确认，请处理完成后再清除');
+   if(p.tasks.some(t=>downloadLocks.has(t.id)||[...saveDownloadLocks.keys()].some(key=>key.startsWith(t.id+'\0'))))throw Error('此合集有视频正在下载，请下载完成后再清除');
+   const cleared=p.tasks.length;p.tasks=[];await save();return json(res,{cleared});
+  }
   if(req.method==='POST'&&action==='parse'){const b=await readJson(req);const rows=splitPrompts(p.raw,b.mode,p.defaults.duration);p.tasks.push(...rows.map(t=>({...p.defaults,...t,id:randomUUID(),createdAt:Date.now(),status:'draft',assets:matchAssets(t.prompt,p.assets)})));await save();return json(res,p);}
   if(req.method==='POST'&&action==='assets'){
    const type=String(req.headers['content-type']||'').split(';')[0], exts={'image/png':'.png','image/jpeg':'.jpg','image/webp':'.webp'};
@@ -309,3 +316,4 @@ server.listen(Number(process.env.PORT||4318),'127.0.0.1',()=>console.log(`镜序
 if(process.env.STUDIO_TEST!=='1')void (async()=>{try{if(!builtinProxy.nodes.length&&builtinProxy.subscriptionUrl)await builtinProxy.import({update:true});if(downloadProxy.mode==='builtin'&&builtinProxy.selectedId&&builtinProxy.available)await builtinProxy.connect(builtinProxy.selectedId);}catch(e){builtinProxy.status='error';builtinProxy.error=e.message;}})();
 process.on('exit',()=>{if(builtinProxy.runner?.connected)builtinProxy.runner.disconnect();});
 process.on('SIGTERM',()=>{clearInterval(timer);builtinProxy.cancelTests();void builtinProxy.stop().finally(()=>{server.close();});});
+
